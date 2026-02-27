@@ -6,6 +6,9 @@ class DiabetesTest(ctk.CTk):
         super().__init__()
         self.title("Diabetes AI Wizard")
         self.geometry("1000x700")
+        self.progress = ctk.CTkProgressBar(self, width=600)
+        self.progress.pack(pady=20)
+        self.progress.set(0)
         self.data = {}
         self.step1_age()
 
@@ -38,6 +41,7 @@ class DiabetesTest(ctk.CTk):
         btn = ctk.CTkButton(self, text="Continue", command=self.go_to_step3)
         btn.pack(padx=20, pady=10)
 
+        self.progress.set(0.5)
     def go_to_step3(self):
         self.data['gender'] = 1 if self.gender_var.get() == "Male" else 0
         self.step3_fq()
@@ -54,6 +58,7 @@ class DiabetesTest(ctk.CTk):
         btn_no = ctk.CTkButton(self, text="NO", command=lambda:self.save_step3(0))
         btn_no.pack(pady=10, padx=20)
 
+        self.progress.set(1)
     def save_step3(self, val):
         self.data['thirsty'] = val
         self.step3_sq()
@@ -63,7 +68,8 @@ class DiabetesTest(ctk.CTk):
         label.pack(pady=10)
     def clear_screen(self):
         for widget in self.winfo_children():
-            widget.destroy()
+            if widget != self.progress:
+                widget.destroy()
 if __name__ == "__main__":
     app = DiabetesTest()
     app.mainloop()
